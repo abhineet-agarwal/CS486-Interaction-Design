@@ -1,0 +1,71 @@
+% ── Packages ────────────────────────────────────────────────
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.8cm, right=2.8cm]{geometry}
+\usepackage{microtype}
+\usepackage{setspace}
+\usepackage{parskip}          % space between paragraphs, no indent
+\usepackage{titlesec}         % section formatting
+\usepackage{titling}          % title block control
+\usepackage{fancyhdr}         % headers/footers
+\usepackage{graphicx}         % figures
+\usepackage{booktabs}         % nice tables
+\usepackage{tabularx}         % flexible tables
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{enumitem}         % list customisation
+\usepackage{csquotes}         % \enquote{}
+\usepackage[style=numeric, backend=biber]{biblatex}  % references (APA)
+\addbibresource{references.bib}
+
+% ── Colour palette ──────────────────────────────────────────
+\definecolor{epflred}{RGB}{255, 0, 0}
+\definecolor{sectionblue}{RGB}{0, 70, 127}
+\definecolor{lightgray}{RGB}{245, 245, 245}
+\definecolor{borderblue}{RGB}{180, 210, 240}
+
+% ── Section heading styles ──────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{sectionblue}}
+  {\thesection.}{0.6em}{}
+  [\titlerule]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{sectionblue!80}}
+  {\thesubsection}{0.5em}{}
+
+\titlespacing{\section}{0pt}{1.4em}{0.6em}
+\titlespacing{\subsection}{0pt}{1em}{0.4em}
+
+% ── Page style ──────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{CS486 — Interaction Design}}
+\fancyhead[R]{\small\textit{Design Brief I}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% ── Hyperref setup ──────────────────────────────────────────
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = sectionblue,
+  urlcolor   = epflred,
+  citecolor  = sectionblue,
+}
+
+% ── Helper: info box ────────────────────────────────────────
+\newcommand{\infobox}[2]{%
+  \begin{center}
+  \colorbox{lightgray}{%
+    \begin{minipage}{0.93\textwidth}
+      \vspace{4pt}
+      \textbf{#1}\\[2pt]
+      #2
+      \vspace{4pt}
+    \end{minipage}
+  }
+  \end{center}
+}

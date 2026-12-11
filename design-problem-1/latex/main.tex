@@ -1,0 +1,476 @@
+% ============================================================
+%  CS486 Interaction Design — Design Brief II
+%  École Polytechnique Fédérale de Lausanne
+% ============================================================
+\documentclass[11pt, a4paper]{article}
+
+\input{preamble}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{shapes, positioning}
+
+% ============================================================
+%  TITLE BLOCK
+% ============================================================
+\title{%
+  \vspace{-1.5cm}
+  {\color{epflred}\rule{\linewidth}{2pt}}\\[8pt]
+  {\Large\bfseries Design Brief II: Design Journal based on Semi-Structured
+  User Interview and Observation \& User Modeling}\\[4pt]
+  {\large CS486 - Interaction Design}\\[2pt]
+  {\normalsize \'Ecole Polytechnique F\'ed\'erale de Lausanne}\\[4pt]
+  {\color{epflred}\rule{\linewidth}{1pt}}
+  \vspace{-8pt}
+}
+\author{
+  Alice Chemali\thanks{SCIPER: 423042} \and
+  Abhineet Agarwal\thanks{SCIPER: 421916} \and
+  Matthias Truchon\thanks{SCIPER: 363090}
+}
+\date{\textit{April 2026}}
+
+% ============================================================
+\begin{document}
+% ============================================================
+
+\maketitle
+\thispagestyle{fancy}
+
+\vspace{0.5em}
+\infobox{Design Challenge}{
+  \textit{Thriving, Not Just Surviving in University Life}
+}
+
+\infobox{Design Problem Statement}{
+  \textit{First-year university students need a tool that \textbf{proactively} makes
+  their academic workload visible across the \textbf{semester, week, and day}. This
+  is because stress is not produced by workload itself, but by the perceived gap between
+  demands and available resources. This gap is largest at university entry, when the
+  external accountability structures of secondary school disappear and students must
+  suddenly self-regulate at a level their skills were never required to support before.
+  Self-regulation, the coping strategy students are implicitly expected to rely on,
+  deteriorates under high-stress situations, the moment it is most needed. What students
+  lack is not motivation, but a tool that provides \textbf{external structure}, actively
+  pacing their workload for them before the situation becomes unmanageable.}
+}
+
+\begin{abstract}
+  \noindent This journal documents our semi-structured user interviews and observations
+  conducted to validate the Design Problem Statement developed in Design Brief~I and to
+  deepen our understanding of how first-year university students experience academic workload. Six participants were recruited across three interviewers,
+  spanning EPFL, IIT Bombay, IIT Indore, Lund University, and the University of Lausanne.
+  This document covers our overarching research questions, recruitment strategy and persona
+  hypothesis, interview setup, post-interview analysis of findings, behaviour variable
+  mapping, and primary persona definition.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+\section{Interview Design}
+% ============================================================
+
+\subsection{Overarching Questions}
+
+Our Design Problem Statement argues that first-year students fail to manage academic overload because they cannot accurately perceive accumulating workload before it becomes a crisis, and because their primary coping
+strategy - self-regulation, degrades precisely when it is most needed. Four overarching questions guided our interviews.
+
+\begin{enumerate}[label=\textbf{Q\arabic*.}, leftmargin=*, itemsep=6pt]
+
+  \item \textbf{Do students accurately perceive their workload before it becomes acute,
+        or only once it has already hit?}
+        The Transactional Model of Stress predicts that stress arises from a perceived
+        imbalance between demands and resources. If students cannot see accumulating
+        load in advance, primary appraisal fails and the imbalance cannot be corrected
+        in time. We want to know whether this failure is universal and at what timescale
+        it occurs.
+
+  \item \textbf{What planning tools and strategies do students currently use, and do
+        they actually help them pace their work?}
+        The competitive analysis identified a structural gap: no current tool bridges
+        proactive support with academic load awareness. We want to validate this gap
+        by understanding what tools students actually adopt, and why they
+        abandon tools that should theoretically help.
+
+  \item \textbf{How does stress affect students' ability to self-regulate and act on
+        their plans?}
+        Domain research identifies self-regulation as unreliable under emotional stress.
+        We want to know whether students can describe this breakdown in concrete terms
+        and whether it differs between calm and high-pressure periods.
+
+  \item \textbf{What external structures, if any, currently help students manage their
+        workload, and what happens when those structures are absent?}
+        The DPS argues that the transition to university removes external accountability
+        without replacing it. We want to understand what partial substitutes students
+        have found and what the cost of their absence is.
+
+\end{enumerate}
+
+Beyond validation, we remained open to unexpected insights, particularly around
+whether the stress experience differs between students with heavy extracurricular
+commitments versus those without, whether the physical study environment acts as
+a structural variable, and whether students distinguish workload stress from
+performance anxiety as separate phenomena.
+
+\subsection{Interview Structure}
+
+All three interviewers used the same I/O guide adapted from the course template.
+Structured questions included: rating average weekly stress on a scale of 1--10;
+describing tools used to track deadlines and how often they are consulted; and
+describing the planning horizon (how far ahead the participant typically plans).
+Each interview included a storyboard observation phase in which participants
+were shown the Pacing concept and asked to react to it, validating whether the
+task sequence the product imagines matches their actual mental model.
+
+% ============================================================
+\section{User Recruitment}
+% ============================================================
+
+\subsection{Persona Hypothesis}
+
+The first step was to identify behavioural patterns that are likely to vary across
+potential users of our product. We selected three variables that are directly
+relevant to our DPS and allow a meaningful spread across six participants.
+
+\begin{itemize}[itemsep=4pt]
+  \item \textbf{Degree of digital planning tool usage.} Captures the tools a student
+        uses to manage their academic workload, from mental tracking only, through
+        basic calendar or to-do list, to complex tools such as Notion. This is directly
+        relevant to our product, which is itself a planning tool, and helps us understand
+        what behaviours we are building on and what affects adoption.
+
+  \item \textbf{Side commitments.} How much time the student regularly spends on
+        commitments outside coursework (jobs, associations, sport, family). Our domain
+        research shows that competing demands fragment attention and make workload
+        management harder. Recruiting across this range lets us assess whether planning
+        difficulties are driven more by volume of commitments or by individual
+        self-regulation capacity.
+
+  \item \textbf{Degree of stress.} Average self-reported stress on a 1--10 scale during
+        a typical week. Because our DPS targets students who struggle to perceive and
+        respond to academic pressure, recruiting across a range ensures we hear from
+        both students who appear to be coping and those who are not.
+\end{itemize}
+
+Table~\ref{tab:personas} shows our persona hypothesis table: the ideal spread of six
+participants across these three variables.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} l l l l X @{}}
+\toprule
+\textbf{ID} & \textbf{Tool usage} & \textbf{Side commitments} & \textbf{Stress} &
+\textbf{Rationale} \\
+\midrule
+P1 & Heavy & Low   & 2--3 &
+  Well-organised and low stress. Negative control: shows what good
+  self-management looks like. \\[4pt]
+P2 & Heavy & High  & 6--7 &
+  Tests whether heavy tool usage alone prevents stress when commitments are high. \\[4pt]
+P3 & Light & Low   & 4--5 &
+  Moderate stress despite few commitments, possible self-regulation difficulty. \\[4pt]
+P4 & Light & High  & 7--8 &
+  Many competing demands with weak tooling. Acute pain likely. \\[4pt]
+P5 & None  & Medium & 5--6 &
+  No digital habits. Helps understand whether their absence is preference or barrier. \\[4pt]
+P6 & None  & High  & 8--9 &
+  No tools, high commitments, high stress: the worst-case scenario. \\
+\bottomrule
+\end{tabularx}
+\caption{Persona hypothesis table: intended participant spread across three behavioural
+variables.}
+\label{tab:personas}
+\end{table}
+
+% ============================================================
+\section{Interview Setup}
+% ============================================================
+
+\subsection*{Team workload distribution}
+
+Each team member conducted two interviews, for a total of six participants.
+Abhineet Agarwal conducted Interviews 1 and 4 (both remote, IIT Bombay and IIT Indore).
+Alice Chemali conducted Interviews 2 and 3 (both remote, Lund University).
+Matthias Truchon conducted Interviews 5 and 6 (both in person, Lausanne area).
+Four interviews were conducted remotely via video call, with an AI transcription tool
+supporting note-taking without disrupting the conversation. Two interviews were
+conducted in person with manual notes. Each interview was one-on-one, with only the
+interviewer and participant present. During interviews, interviewees were generally either sitting at their desk at
+home or at a study spot at school.
+
+\subsection*{Completed interviews}
+
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{} l l l l l l l @{}}
+\toprule
+\textbf{ID} & \textbf{Participant} & \textbf{G/Age} &
+\textbf{Programme} & \textbf{Date} &
+\textbf{Hypothesis} & \textbf{Interviewer} \\
+\midrule
+I1 & Abhineet  & M/18 & EE Y1, IIT Bombay     & 23 Apr & P3--P4 & Abhineet \\
+I2 & Olivia & F/20 & Medicine Y2, Lund     & 13 Apr & P1--P3 & Alice \\
+I3 & Wilma     & F/20 & Mol.\ Bio.\ Y1, Lund  & 15 Apr & P2--P3 & Alice \\
+I4 & Saransh   & M/19 & CS Y2, IIT Indore     & 27 Apr & P4--P6 & Abhineet \\
+I5 & Ana\"el D.& M/19 & EE Y1, EPFL           & 20 Apr & P4--P5 & Matthias \\
+I6 & Cl\'ea T. & F/19 & Medicine Y1, UNIL     & 19 Apr & P3     & Matthias \\
+\bottomrule
+\end{tabular}
+\caption{Interview log. All interviews conducted April 2026; I1, I2, I3, I4 remote; I5, I6 in person.}
+\label{tab:interviews}
+\end{table}
+
+\subsection*{Persona matching and discrepancies}
+
+\textbf{I1 (Abhineet):} Best match P3--P4 hybrid. Light tooling (notepad only, Google
+Calendar dropped after Semester~1), high extracurricular commitment (HackerFab 8--10
+hrs/week), stress 4/10 average and 9--10 at peak. Primary design target: validates
+Needs~1, 2, and~3 (identified in Design Brief I). Notable: plans only 1--2 days ahead, shorter horizon than
+hypothesised.
+
+\textbf{I2 (Olivia):} Best match P1--P3. Heavy academic load (10 hrs/day in exam
+periods), stress 4--5/10. Uses Google Calendar for time-blocking and Notability for
+notes; abandoned Notion due to configuration overhead. Her medical curriculum provides
+unusually strong external weekly structure through thematic chapter goals, meaning she
+does not fully represent the primary design target. Her interview nonetheless yielded
+important insights on tool adoption and coping strategies. Secondary design target.
+
+\textbf{I3 (Wilma):} Best match P2--P3. Tools-aware (Google Calendar, to-do lists),
+moderate stress (4/10 average, spikes at overlapping deadlines). Pre-recorded lectures
+reduce external attendance structure. Primary design target. Notable: described mild stress as motivating, calls for a
+calibrated rather than alarm-based proactive signal.
+
+\textbf{I4 (Saransh):} Best match P4--P6. Second-year CS student at IIT Indore with
+dual commitments: a sport team with hard external deadlines (inter-IIT competitions)
+and a student technical association. No digital planning tools - mental tracking
+supplemented by WhatsApp group reminders from peers and teammates. Stress 4--5/10
+on regular weeks, spiking to 9/10 when academic and sport deadlines converge.
+Primary design target and the closest match to P6 in the dataset. Notable: the only
+participant managing two independent hard-deadline calendars simultaneously.
+
+\textbf{I5 (Ana\"el):} Best match P4--P5. Minimal tooling (online calendar for
+deadlines only), stress 3/10 maximum - the lowest in the dataset. High social and
+extracurricular activity; plans only the next day. Primary design target despite low
+stress: validates the accountability gap universally. Notable: self-predicted
+abandonment of any daily-commitment app after one week.
+
+\textbf{I6 (Cl\'ea):} Best match P3, but with higher stress than hypothesised
+(7/10 sustained, up to~9) and a strong analogue preference not captured by any
+persona. Uses a paper agenda exclusively; explicitly rejected a smartphone app.
+Her needs are confirmed by the DPS, but her interview raised an important question about whether the product needs a non-digital option. Notable: identified the first weeks of semester as
+the highest-value intervention point.
+
+
+
+% ============================================================
+\section{Interview Analysis}
+% ============================================================
+
+\subsection{Validation of DPS and Initial Insights}
+
+Across all six interviews, the core tension described in the DPS, the difficulty of
+relying on self-regulation precisely when those skills are least reliable, was
+consistently described. Several participants reported compensating for limited
+self-regulation by constructing their own external structures: booking study rooms in
+advance (Olivia), studying with friends during planned sessions (Wilma), relying on
+teammates to surface academic deadlines (Saransh), or using a paper agenda checked
+daily as a commitment device (Cl\'ea). This pattern held across users with very different
+levels of digital tool usage, suggesting that most existing digital tools do not provide
+adequate external structure. Students primarily use tools to track deadlines, but still
+depend on self-motivation to act on them. The need for external scaffolding is thus
+strongly validated.
+
+\subsection{New Insights}
+
+\subsubsection*{1. The planning horizon is shorter than hypothesised}
+
+All six participants plan primarily at the daily or two-day level. No one constructs a semester-level view. Abhineet (I1) stated explicitly: \textit{``A week is
+too far in the future. I need to get things done now.''} Saransh (I4) knew his
+sport--academic collision weeks were coming but could not act on this in advance.
+Ana\"el (I5) described the week as too uncertain to plan; Cl\'ea (I6) acknowledged
+that her semester-level knowledge did not influence her daily effort. This means the
+product cannot rely on users to build the semester arc themselves, it must be
+surfaced \textit{by the system} proactively to have any effect on behaviour.
+
+\subsubsection*{2. External accountability is the missing ingredient}
+
+Every participant, from the lowest-stress (Ana\"el, 3/10 maximum) to the highest-stress
+(Cl\'ea, 7/10 sustained), either named or demonstrated a need for external
+accountability. Abhineet (I1) asked for \textit{``somebody to check whether I'm
+actually doing those things.''} Olivia books a study room to pre-commit herself.
+Wilma values study partners for mutual motivation. Saransh's sport team captain
+and practice schedule provide stronger accountability for sport than any academic
+tool provides for coursework. Ana\"el said the most helpful thing in moments of
+procrastination would be \textit{``someone to check in with.''} Even Cl\'ea,
+who rejected the product's form, structured her entire planning system around
+the self-imposed accountability of a paper agenda. This suggests that the core value of Pacing is less about showing a workload overview, and more about giving students a lightweight structure they can commit to before motivation drops.
+
+\subsubsection*{3. Friction determines adoption, and the threshold is lower than expected}
+
+Several participants highlighted that the effort required to use a digital tool directly
+determines whether they actually use it. Olivia tried Notion and abandoned it because configuring the tool to manage her structure
+was itself a structural burden: getting started with Notion was too much work on top
+of the things it was meant to track. This shows that any tool that requires the user to build their own scaffold
+before getting value may fail under exactly the conditions it is meant to address:
+high cognitive load. Abhineet (I1) dropped Google Calendar once the timetable was
+memorised. Ana\"el (I5) self-predicted abandonment of any new app within a week.
+Saransh (I4) tried Google Calendar in first year and abandoned it for the same reason
+as Olivia: maintenance cost exceeded perceived benefit. This means the app needs to work immediately, with no setup required, otherwise students will drop it before they get any value from it.
+Users who want more customisation can have it, but the default must work without
+any setup.
+
+
+\subsubsection*{4. Users already predict they will abandon the app}
+
+Ana\"el's (I5) prediction that he would forget the app existed after a week is not only a
+risk to mitigate but also a specification. It places the notification and re-engagement
+mechanism at the centre of the product's retention strategy. A Pacing that is never opened is not a solution. The daily reminder
+must be non-intrusive enough not to be dismissed as noise, and compelling enough not
+to be turned off after the first week. Saransh independently named WhatsApp as the
+only channel where a check-in prompt would reliably reach him, the second IIT
+participant to suggest this independently (Abhineet proposed the same in Interview~1).
+For some users, a WhatsApp message or notification may work better than an app, since it arrives somewhere they already check.
+
+\subsection{Behavioural Variable Mapping}
+Aside from the variables already outlined in our persona hypothesis, we have (based on the interview process) opted to add one more variable: accountability. This corresponds to the degree the interviewee has sources of external accountability, that nudge them to deal with their workload.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} p{3.0cm} X X @{}}
+\toprule
+\textbf{Variable} & \textbf{Low end} & \textbf{High end} \\
+\midrule
+\textbf{Planning horizon} &
+  Plans 1--2 days ahead (reactive) &
+  Plans 1--2 weeks ahead (anticipatory) \\[5pt]
+\textbf{Tool adoption} &
+  No digital tools; paper or mental tracking only &
+  Multiple digital tools in active daily use \\[5pt]
+\textbf{Side commitments} &
+  Coursework only; few competing demands &
+  Heavy external commitments (job, sport, clubs) alongside coursework \\[5pt]
+\textbf{Accountability source} &
+  Entirely self-directed; no external checks &
+  Peer groups, commitment devices, or course structure \\
+\bottomrule
+\end{tabularx}
+\caption{Behaviour variables extracted from interview data.}
+\label{tab:bvars}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{} l X X X X X X @{}}
+\toprule
+ & \textbf{Planning} & \textbf{Tools} & \textbf{Ext.\ load}  & \textbf{Accountability} \\
+\midrule
+Abhineet (I1)  & Very short (1--2d)  & Minimal (notepad)       & High (HackerFab)             & None \\
+Olivia (I2)    & Weekly              & Moderate (GCal)         & Low                      & Physical env. \\
+Wilma (I3)     & Weekly / daily      & Moderate (GCal + lists) & Low--medium                 & None (seeks peers occasionally) \\
+Saransh (I4)   & Daily only          & None (WhatsApp groups)  & Very high (sport + assoc.)  & Peer (social) \\
+Ana\"el (I5)   & Daily only          & Minimal (calendar)      & High (social/sport)      & None \\
+Cl\'ea (I6)    & Next few days       & Paper only              & Low (music/sport)       & Self (paper) \\
+\bottomrule
+\end{tabularx}
+\caption{Participant mapping to behaviour variables.}
+\label{tab:bmap}
+\end{table}
+
+%Figure~\ref{fig:bvmap} shows the participant spread across the three primary behavioural variables used in recruitment.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9]
+  % Digital tool usage axis
+  \draw[thick] (0,4) -- (10,4);
+  \node[left] at (0,4) {\small None};
+  \node[right] at (10,4) {\small Heavy};
+  \node[above] at (5,4.4) {\small\textbf{Digital tool usage}};
+  % markers: I1=1, I2=7, I3=6, I4=0.5, I5=1.5, I6=2 (paper)
+  \foreach \x/\lab in {1/I1, 7/I2, 6/I3, 0.5/I4, 1.5/I5, 2/I6}{
+    \draw[fill=sectionblue] (\x,4) circle (0.18);
+    \node[below, font=\tiny] at (\x,3.78) {\lab};
+  }
+
+  % Side commitments axis
+  \draw[thick] (0,2) -- (10,2);
+  \node[left] at (0,2) {\small Low};
+  \node[right] at (10,2) {\small High};
+  \node[above] at (5,2.4) {\small\textbf{Side commitments}};
+  % I1=7, I2=2, I3=4, I4=9.5, I5=8, I6=3
+  \foreach \x/\lab in {7/I1, 2/I2, 4/I3, 9.5/I4, 8/I5, 3/I6}{
+    \draw[fill=sectionblue] (\x,2) circle (0.18);
+    \node[below, font=\tiny] at (\x,1.78) {\lab};
+  }
+
+  % Stress axis
+  \draw[thick] (0,0) -- (10,0);
+  \node[left] at (0,0) {\small 1};
+  \node[right] at (10,0) {\small 10};
+  \node[above] at (5,0.4) {\small\textbf{Stress level (1--10)}};
+  % I1=4, I2=4.5, I3=4, I4=6, I5=3, I6=7
+  \foreach \x/\lab in {3.3/I1, 3.9/I2, 3.3/I3, 5.5/I4, 2.2/I5, 6.7/I6}{
+    \draw[fill=sectionblue] (\x,0) circle (0.18);
+    \node[below, font=\tiny] at (\x,-0.22) {\lab};
+  }
+\end{tikzpicture}
+\caption{Behavioural variable map: participant spread across three recruitment axes.}
+\label{fig:bvmap}
+\end{figure}
+
+% ============================================================
+\section{Persona}
+% ============================================================
+
+\subsection*{Primary Persona}
+
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.92\textwidth}{
+\vspace{6pt}
+\textbf{\large Lucas, 19 — First-year Engineering Student}\\[4pt]
+\textit{``I know what I should be doing. I just can't make myself start until it's too late.''}\\[8pt]
+\textbf{Background:} Comes from a structured secondary school where teachers checked in regularly and deadlines were frequent. University felt like a sudden removal of that structure. Alongside coursework, he manages a sport or technical club commitment with its own schedule that does not talk to his academic one.\\[6pt]
+\textbf{Tools:} Basic calendar or notepad for tracking deadlines. Plans one or two days ahead at most. Does not think about the week or semester until something becomes urgent.\\[6pt]
+\textbf{Stress:} Low to moderate most of the time (3--5/10), but spikes sharply when academic and extracurricular deadlines overlap (up to 9/10). Often does not notice pressure building until it is already a problem.\\[6pt]
+\textbf{Self-regulation:} Works well for things he is motivated by. Breaks down for abstract academic tasks. Knows what he needs to do but struggles to start. When multiple deadlines converge, planning stops and he just reacts.\\[6pt]
+\textbf{What he needs:} A lightweight external prompt that helps him engage with his workload before things get urgent. Something that asks him to commit to a plan for the day or week. \\[6pt]
+\textbf{What would make him stop using it:} Too much setup, a daily check-in that feels like a task, or going a few days without opening it and losing the habit.\\
+\vspace{4pt}
+}}
+\caption{Primary persona: Lucas. Synthesised from Interviews 1, 4, and 5.}
+\end{figure}
+
+\subsection*{Secondary Persona}
+\begin{figure}[H]
+\centering
+\fbox{\parbox{0.92\textwidth}{
+\vspace{6pt}
+\textbf{\large Sofia, 20 — First-year Health Sciences Student}\\[4pt]
+\textit{``I book the study room in advance so that when I don't feel like studying, I've already made the decision.''}\\[8pt]
+\textbf{Background:} Adapted reasonably well to university and maintains consistent study habits. Has developed her own workarounds for accountability, like booking study rooms in advance, because she knows her motivation is not always reliable.\\[6pt]
+\textbf{Tools:} Google Calendar for time-blocking, Notability for notes. Tried Notion but abandoned it because the amount of setup required felt like extra work on top of everything else. Prefers tools that are ready to use out of the box.\\[6pt]
+\textbf{Stress:} Around 4--5/10 consistently. More exhaustion than acute panic. Sleep is often the first thing to suffer when load increases.\\[6pt]
+\textbf{What she needs:} Something that fits into the weekly structure she already has and gives her concrete daily anchors. She does not want to configure anything, she just wants it to work.\\
+\vspace{4pt}
+}}
+\caption{Secondary persona: Sofia. Synthesised from Interviews 2 and 3.}
+\end{figure}
+
+
+% ============================================================
+%  REFERENCES
+% ============================================================
+\newpage
+\printbibliography[heading=bibintoc, title={References}]
+
+\end{document}

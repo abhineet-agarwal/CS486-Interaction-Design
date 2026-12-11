@@ -1,0 +1,68 @@
+% ============================================================
+\section{Domain Analysis}
+% ============================================================
+% Target length: ≤ 5 pages   Weight: 35 %
+%
+% Guidance:
+%   • Move from facts/observations → interpretation/insight
+%   • Identify ≥3 unmet user needs / pain points
+%   • Conclude with ≥1 meaningful design insight
+%   • Cite every claim (APA via \textcite or \parencite)
+% ────────────────────────────────────────────────────────────
+
+\subsection{Context and Background}
+University students have to navigate busy schedules. At École Polytechnique Fédérale de Lausanne, students are expected to study 50-55 hours per week, including time for both class and self-studies \cite{epfl}. This alone constitutes more than a full-time workload. In addition, 72\% of students at Swiss higher education report doing paid side work, with an average of 10.4 hours per week. Many also manage their own households, with 60\% \% living independently of their parents \cite{bfs2024students}.\\
+
+\noident The daily schedules of university students naturally vary depending on university and study period, though they generally reflect said competing pressures. Mornings are oriented around preparation and classes, often starting with a commute that serves as one of the few non-collaborative moments of the day, a quiet buffer to mentally prepare for the day's demands. Midday typically revolves around informal peer coordination, a social time to resolve the logistics of the day. The afternoon is more focused on output: getting work done. This could be in the form of independent or group work, administrative tasks like answering emails, or tracking upcoming deadlines. Evenings come with a "second shift", a quieter period of individual work that requires sustained attention. The student may also use this time for extracurricular activities, and social recovery. Especially in the evening when energy may dwindle, students must continuously match task type to mental energy state, navigating between demanding cognitive work and lighter maintenance tasks \cite{imdlife}. \\
+
+\noindent Clearly, students are busy and must divide their attention across multiple competing demands, including coursework, collaboration, career preparation, and social life. This may cause stress, which has been shown to not be uniformly distributed across this schedule. Research tracking first-year students across a semester shows that perceived stress rises sharply in the period immediately preceding exam sessions, suggesting that workload tends to accumulate around that period \cite{longitudinal_stress}.
+
+\subsection{Academic Stress}
+According to the transaction stress model, stress does not result from an event itself, but from the transaction between a person and their environment. That is when the demands from the environment outweigh the person’s perceived resources, meaning that stress is a perceived imbalance, not a fact. This perception consists of two steps. In primary appraisal, the individual appraises whether the situation is a threat or challenge. For instance one exam can be an exciting challenge to one student, and a huge threat to another. Secondary appraisal happens after deeming a situation as threatening, and consists of the individual assessing their capacity to deal with it. Both steps must function well for a person to cope effectively. A student may recognize a deadline as threatening (successful primary appraisal) but underestimate their capacity to manage it (failed secondary appraisal), or may fail to notice accumulating workload until it becomes a crisis. This model tells us that stress is rooted in appraisal and not reality. Therefore a tool that helps students more accurately perceive their workload is directly stress-reducing \cite{transactional_model}. \\
+
+\noindent For university students, several sources of stress have been identified. In particular transition shock, a phenomenon where students struggle to deal with university demands of being able to plan and regulate their own learning due to being accustomed to environments with strong external accountability structures. This creates a mismatch between academic expectations and students’ preparedness, which is largest for first-year students that just transitioned to university. Performance and evaluation pressure is also a common source of stress, with examination periods and oral presentations being primarily responsible since they directly influence academic outcomes and future opportunities. Academic overload forms a third category of stress factors, since the accumulation of assignments and clustering of deadlines has been shown to cause exhaustion, demotivation, and time pressure. Finally teaching methods have potential to contribute to stress, specifically in the context of unclear explanations and poorly structured courses. In this case, teaching can undermine students' confidence in their own understanding, causing failure in the second appraisal step described earlier \cite{stress_factors}. \\
+
+\noindent These stress factors create an environment for students where academic demands threaten to exceed their perceived capacity to deal with them. Epidemiological data suggest that between 47\% and 55\% of university students experience moderate levels of academic stress due to these factors \cite{stress_factors}.
+
+\subsection{The Self-Regulation Problem}
+The method for dealing with academic stress that students are expected to use is self-regulation: independently planning their time, and deciding on study strategies. This expectation is implicit due to the way universities are structured, with a lack of external accountability structures \cite{self_reg_meta}. \\
+
+\noindent Research shows that many students struggle to self-regulate their learning in practice, lacking effective study strategies and showing deficits in time management. This is not so much a problem of availability deficiency: students being unaware that effective study and planning strategies exist. It is rather a problem of production deficiency: students not knowing how to apply these strategies in real academic situations. To bridge this gap, students need external structures from the university like feedback, cooperative learning, and learning protocols. Without these, students are left to figure things out on their own, and show limited improvement. Students need contextual support to actually be able to apply strategies \cite{self_reg_meta}. \\
+
+\noindent Another problem with self-regulation is that it is not a robust coping strategy under stress. Emotion has the ability to decrease adaptive self-regulatory behaviors if the person is in an emotionally negative state. Therefore self-regulation only works in conditions where students need it least. The moment academic stress rises, with deadlines clustering and high workload, self-regulation is at risk of being seriously limited. Students are being asked to use a tool that the situation is actively dismantling \cite{emotion_stress}.
+
+ 
+\subsection{User Needs and Pain Points}
+
+Three unmet needs emerge from the preceding analysis.
+
+\begin{enumerate}[label=\textbf{Need \arabic*.}, 
+                  leftmargin=*, itemsep=6pt]
+
+  \item \textbf{Accurate perception of workload over time.}
+  Students frequently fail to recognize accumulating workload 
+  until it becomes a crisis, reflecting a failure of primary 
+  appraisal as described by the transactional stress model 
+  \cite{transactional_model}. Stress rises sharply
+  in the weeks immediately before exam periods 
+  \cite{longitudinal_stress}, indicating that students 
+  lack tools to perceive the build-up before it becomes acute. 
+
+  \item \textbf{Proactive pacing support across multiple 
+  time scales.}
+  Students must divide their attention across competing academic, social, and professional demands daily \parencite{imdlife, bfs2024students}, while their heaviest deadlines cluster predictably at semester end \parencite{longitudinal_stress}. Managing this requires consideration across three time scales: the day, the week, and the full semester. Existing tools such as calendar applications and to-do lists operate only at the task level, showing what is due but offering no guidance on how to distribute effort over time.
+
+  \item \textbf{External scaffolding to support 
+  self-regulation.}
+  Students are expected to self-regulate independently, yet 
+  research shows this expectation is unsupported. 
+  The production deficiency identified by \cite{self_reg_meta}, knowing strategies exist but being unable to apply them, is not addressed by the university environment. Furthermore, the emotional conditions generated by academic stress degrade the self-regulatory capacity students do have \cite{emotion_stress}, making independent coping least available when it is most needed. Therefore, students need continued external support structures after the transition from secondary education.
+
+\end{enumerate}
+
+\subsection{Key Design Insight}
+
+\infobox{Insight}{
+  Academic stress in university students reflects a failure 
+  at both stages of appraisal. Primary appraisal fails because workload accumulates gradually, making it difficult to perceive until it is too late. Secondary appraisal fails because self-regulation, the coping strategy students are expected to rely on, requires emotional stability and external support that the university transition removes. Students are therefore poorly equipped to recognize mounting pressure and respond to it appropriately.
+}
